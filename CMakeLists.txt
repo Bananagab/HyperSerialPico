@@ -7,7 +7,7 @@ if (NOT PICO_PROGRAM_MAIN_ENTRY)
 	set(BOOT_WORKAROUND OFF)
 
 	# Default output data pin for the non-SPI LED strips (only for sk6812/ws2812b)
-	set(OUTPUT_DATA_PIN 2)
+	set(OUTPUT_DATA_PIN 14)
 
 	# Default output data/clocks pin for the SPI LED strips (only for apa102, not for sk6812/ws2812b)
 	# only certain pairs of pins are allowed for selected SPI interface (refer to "readme.md")
@@ -16,10 +16,10 @@ if (NOT PICO_PROGRAM_MAIN_ENTRY)
 	set(OUTPUT_SPI_INTERFACE spi0)
 
 	# Use multi-segment, starting index of second led strip or OFF to disable
-	set(SECOND_SEGMENT_INDEX OFF)
+	set(SECOND_SEGMENT_INDEX 108)
 
 	# If multi-segment is used and it's reversed, set this option to ON to enable reversing
-	set(SECOND_SEGMENT_REVERSED OFF)
+	set(SECOND_SEGMENT_REVERSED ON)
 
 	# User configuration section ends here
 	# Usually you don't need to change anything below this section
@@ -39,7 +39,7 @@ target_include_directories(freertos_config INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}
 set(FREERTOS_KERNEL_PATH "${CMAKE_CURRENT_SOURCE_DIR}/sdk/freertos")
 
 # Target: 'pico' (RP2040) or 'pico2' (RP2350)
-set(TARGET_BOARD "pico" CACHE STRING "Target board: pico or pico2")
+set(TARGET_BOARD "pico2" CACHE STRING "Target board: pico or pico2")
 set(PICO_BOARD ${TARGET_BOARD})
 
 include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
